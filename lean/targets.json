@@ -24,6 +24,30 @@
           "value": "本猜想问，任意 Choi 矩阵在部分转置下不变的完全正复矩阵映射，连续作用两次后是否总能消除与任意有限维辅助系统的纠缠。命题涵盖所有正整数阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive orders include one for the system and each auxiliary dimension. Zero is a permitted positive semidefinite input and is represented in the cone by an empty sum or by a product with a zero factor.",
+        "correspondence": {
+          "conclusion": "For every positive auxiliary order and every positive semidefinite input, the amplified self-composition has an output that is a finite sum of Kronecker products with positive semidefinite complex factors.",
+          "correspondence": "The local matrix slices implement amplification in system-first order. The Choi entries implement the standard matrix-unit sum, and swapping only the first indices implements the paper’s partial transpose. The local finite sum and the final binders implement the paper’s entanglement-breaking definition.",
+          "definitions": "Section Three supplies complete positivity and the input-first Choi matrix. Section Nine, subsection One, supplies IPT. Sections Six and Eight supply the separable cone and the entanglement-breaking test. Section Two defines positive matrices.",
+          "hypotheses": "Every positive square matrix order and every complex-linear endomorphism are considered. The map must be completely positive and its input-first Choi matrix must be invariant under ordinary transpose of the first factor.",
+          "reviewer": "site-review-i6pt0wU_upq-4EE8I7bHdptnSXjse7xyUp-Al_Nwy2M",
+          "scope": "The frozen proposition is the full positive-dimensional complex-field assertion of Conjecture Nine dot Seven. The real-field assertion and the equivalence question on page twenty-five have separately identifiable source coordinates.",
+          "source_statement": "The four authors explicitly formulate both field versions in Conjecture Nine dot Seven on page twenty-four of the May fourteenth, two thousand twenty-three preprint. This entry is the complex version of that original conjecture."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines amplification, Choi entries and separability locally. It uses finite indexing, complex-linear maps, matrix entries, the positive semidefinite predicate, finite sums and the Kronecker product.",
+        "domains": "The system algebra consists of all square complex matrices of each positive order. The auxiliary algebras also vary over all positive orders. Both factors of every separable product are complex matrices.",
+        "evidence": {
+          "audit_sha256": "4180b3114d38dc4d1dea0d2599f966e9181f2105bbee4d90ac5dddbba05ea700",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5cdc2ccb61ca8027a859c46c009b28333eb10c9f849e251bf61784e32b675989"
+        },
+        "nonvacuity": "At every positive order the map sending a matrix to its trace times the identity is nonzero and completely positive and has a Choi matrix fixed by the first transpose. The identity matrix is a positive semidefinite input at any auxiliary order.",
+        "preparer": "site-publication-77bde289c73089c52cc36774f5370b8eeef76bf3",
+        "reviewer": "site-review-i6pt0wU_upq-4EE8I7bHdptnSXjse7xyUp-Al_Nwy2M",
+        "source_sha256": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6",
+        "target_digest": "2a0a9c7784c6c20769ace597f9b69c9125ee7a6fd8137a4699c10d2a3ed56d69"
+      },
       "source": {
         "authors": [
           "Giulio Chiribella",
@@ -37,7 +61,7 @@
         "revision": "77bde289c73089c52cc36774f5370b8eeef76bf3",
         "sha256": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2a0a9c7784c6c20769ace597f9b69c9125ee7a6fd8137a4699c10d2a3ed56d69"
     }
   }

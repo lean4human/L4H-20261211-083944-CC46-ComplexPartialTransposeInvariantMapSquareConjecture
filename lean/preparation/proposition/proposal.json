@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every complex-linear IPT map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$",
+      "id": "complex-matrix-endomorphism",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    ∀ (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_s(\\mathbb{C})$ for the algebra of complex $s$-by-$s$ matrices and $\\operatorname{id}_s$ for its identity map. A complex-linear map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$ is completely positive if $\\Phi\\otimes\\operatorname{id}_s$ sends every positive semidefinite matrix to a positive semidefinite matrix for every positive integer $s$.",
+      "id": "tensor-amplification",
+      "lean_fragment": "  let amplify (n r : ℕ)\n      (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n      (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) :\n      Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ :=\n    Matrix.of fun a b =>\n      Phi (Matrix.of fun i j => P (i, a.2) (j, b.2)) a.1 b.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_s(\\mathbb{C})$ for the algebra of complex $s$-by-$s$ matrices and $\\operatorname{id}_s$ for its identity map. A complex-linear map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$ is completely positive if $\\Phi\\otimes\\operatorname{id}_s$ sends every positive semidefinite matrix to a positive semidefinite matrix for every positive integer $s$.",
+      "id": "complete-positivity",
+      "lean_fragment": "      (∀ (s : ℕ), 0 < s →\n        ∀ (P : Matrix (Fin n × Fin s) (Fin n × Fin s) ℂ),\n          P.PosSemidef → (amplify n s Phi P).PosSemidef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E_{ij}$ denote the standard matrix units and let $\\tau_n$ denote ordinary matrix transpose on $M_n(\\mathbb{C})$. The Choi matrix of $\\Phi$ is\n$$\nC_\\Phi=\\sum_{i,j=1}^{n}E_{ij}\\otimes\\Phi(E_{ij}).\n$$",
+      "id": "input-first-choi",
+      "lean_fragment": "  let choi (n : ℕ)\n      (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ) :\n      Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n    Matrix.of fun a b => Phi (Matrix.single a.1 b.1 (1 : ℂ)) a.2 b.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\Phi$ is IPT if it is completely positive and invariant under partial transpose on the first factor of its Choi matrix, that is,\n$$\n(\\tau_n\\otimes\\operatorname{id}_n)(C_\\Phi)=C_\\Phi.\n$$",
+      "id": "first-factor-transpose-invariance",
+      "lean_fragment": "      (∀ (a b : Fin n × Fin n), choi n Phi (b.1, a.2) (a.1, b.2) = choi n Phi a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $Q\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$ is separable over $\\mathbb{C}$ if it is a finite sum $Q=\\sum_{j=1}^{k}A_j\\otimes B_j$ with positive semidefinite factors $A_j\\in M_n(\\mathbb{C})$ and $B_j\\in M_r(\\mathbb{C})$ for every $j$. The conjecture imposes no unitality, trace-preservation, or trace-normalization conditions.",
+      "id": "complex-separable-cone",
+      "lean_fragment": "  let separable (n r : ℕ) (Q : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) : Prop :=\n    ∃ (k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ)\n      (B : Fin k → Matrix (Fin r) (Fin r) ℂ),\n      (∀ t, (A t).PosSemidef ∧ (B t).PosSemidef) ∧\n      Q = Finset.univ.sum (fun t => Matrix.kroneckerMap (fun x y : ℂ => x * y) (A t) (B t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$ and every complex-linear IPT map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$, prove that $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb{C}$. Explicitly, for every positive integer $r$ and every positive semidefinite matrix $P\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$, the matrix\n$$\n((\\Phi\\circ\\Phi)\\otimes \\operatorname{id}_r)(P)\n$$\nis separable over $\\mathbb{C}$.",
+      "id": "entanglement-breaking-square",
+      "lean_fragment": "      ∀ (r : ℕ), 0 < r →\n        ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ),\n          P.PosSemidef → separable n r (amplify n r (Phi.comp Phi) P)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77bde289c73089c52cc36774f5370b8eeef76bf3",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates the authors’ complex-field conjecture for every positive matrix order. It encodes complete positivity by tensor amplification and defines the conclusion through finite sums of positive product matrices.",
+      "credit": "Giulio Chiribella, Kenneth R. Davidson, Vern I. Paulsen and Mizanur Rahaman formulated the complex and real versions in Conjecture Nine dot Seven. Their paper credits Horodecki, Shor and Ruskai with the notion of entanglement-breaking maps. The same paper poses the separate equivalence question after Proposition Nine dot Nine.",
+      "motivation": "The conjecture asks whether applying a completely positive complex matrix map twice always destroys entanglement with every finite auxiliary system when the Choi matrix is unchanged by ordinary transpose on its first factor.",
+      "statement": "For every positive integer $n$ and every complex-linear IPT map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$, prove that $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb{C}$. Explicitly, for every positive integer $r$ and every positive semidefinite matrix $P\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$, the matrix\n$$\n((\\Phi\\circ\\Phi)\\otimes \\operatorname{id}_r)(P)\n$$\nis separable over $\\mathbb{C}$.",
+      "title": "The complex IPT-squared conjecture"
+    },
+    "zh": {
+      "contribution": "本条目单独形式化原作者提出的复数域版本，覆盖所有正整数矩阵阶数。完全正性以张量扩张表达，破坏纠缠性以半正定张量积的有限和表达。",
+      "credit": "Giulio Chiribella、Kenneth R. Davidson、Vern I. Paulsen 和 Mizanur Rahaman 在猜想九点七中并列提出复数域与实数域版本。论文将破坏纠缠映射的概念归功于 Horodecki、Shor 和 Ruskai，并在命题九点九之后另行提出等价性问题。",
+      "motivation": "本猜想考察当完全正复矩阵映射的 Choi 矩阵在第一因子的普通转置下不变时，连续施用该映射两次是否总能消除原系统与任意有限维辅助系统的纠缠。",
+      "statement": "证明：对每个正整数 $n$ 及每个复线性 IPT 映射 $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$，复合 $\\Phi\\circ\\Phi$ 在复数域上破坏纠缠。具体而言，对每个正整数 $r$ 和每个半正定矩阵 $P\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$，矩阵\n$$\n((\\Phi\\circ\\Phi)\\otimes\\operatorname{id}_r)(P)\n$$\n在复数域上可分。",
+      "title": "复数域 IPT 平方猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083944-CC46-ComplexPartialTransposeInvariantMapSquareConjecture",
+  "review_scope": {
+    "boundary_cases": "Positive orders include one for the system and each auxiliary dimension. Zero is a permitted positive semidefinite input and is represented in the cone by an empty sum or by a product with a zero factor.",
+    "correspondence": {
+      "conclusion": "For every positive auxiliary order and every positive semidefinite input, the amplified self-composition has an output that is a finite sum of Kronecker products with positive semidefinite complex factors.",
+      "correspondence": "The local matrix slices implement amplification in system-first order. The Choi entries implement the standard matrix-unit sum, and swapping only the first indices implements the paper’s partial transpose. The local finite sum and the final binders implement the paper’s entanglement-breaking definition.",
+      "definitions": "Section Three supplies complete positivity and the input-first Choi matrix. Section Nine, subsection One, supplies IPT. Sections Six and Eight supply the separable cone and the entanglement-breaking test. Section Two defines positive matrices.",
+      "hypotheses": "Every positive square matrix order and every complex-linear endomorphism are considered. The map must be completely positive and its input-first Choi matrix must be invariant under ordinary transpose of the first factor.",
+      "reviewer": "site-review-i6pt0wU_upq-4EE8I7bHdptnSXjse7xyUp-Al_Nwy2M",
+      "scope": "The frozen proposition is the full positive-dimensional complex-field assertion of Conjecture Nine dot Seven. The real-field assertion and the equivalence question on page twenty-five have separately identifiable source coordinates.",
+      "source_statement": "The four authors explicitly formulate both field versions in Conjecture Nine dot Seven on page twenty-four of the May fourteenth, two thousand twenty-three preprint. This entry is the complex version of that original conjecture."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines amplification, Choi entries and separability locally. It uses finite indexing, complex-linear maps, matrix entries, the positive semidefinite predicate, finite sums and the Kronecker product.",
+    "domains": "The system algebra consists of all square complex matrices of each positive order. The auxiliary algebras also vary over all positive orders. Both factors of every separable product are complex matrices.",
+    "nonvacuity": "At every positive order the map sending a matrix to its trace times the identity is nonzero and completely positive and has a Choi matrix fixed by the first transpose. The identity matrix is a positive semidefinite input at any auxiliary order.",
+    "preparer": "site-publication-77bde289c73089c52cc36774f5370b8eeef76bf3",
+    "reviewer": "site-review-i6pt0wU_upq-4EE8I7bHdptnSXjse7xyUp-Al_Nwy2M",
+    "source_sha256": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6",
+    "target_digest": "2a0a9c7784c6c20769ace597f9b69c9125ee7a6fd8137a4699c10d2a3ed56d69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Chiribella",
+      "Kenneth R. Davidson",
+      "Vern I. Paulsen",
+      "Mizanur Rahaman"
+    ],
+    "locator": "Positive Maps and Entanglement in Real Hilbert Spaces, Section Nine, subsection Two, page twenty-four, Conjecture Nine dot Seven, complex-field version. 《实希尔伯特空间中的正映射与纠缠》，第九节第二小节，第二十四页，猜想九点七的复数域版本。",
+    "path": "README.md",
+    "prior_credit": "Chiribella, Davidson, Paulsen and Rahaman formulated the complex and real versions of this conjecture. The paper traces the entanglement-breaking notion to Horodecki, Shor and Ruskai. Chiribella、Davidson、Paulsen 和 Rahaman 并列提出本猜想的复数域与实数域版本。原论文将破坏纠缠映射的概念归功于 Horodecki、Shor 和 Ruskai。",
+    "revision": "77bde289c73089c52cc36774f5370b8eeef76bf3",
+    "sha256": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6"
+  },
+  "source_digest": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6",
+  "sources": {
+    "README.md": {
+      "sha256": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let amplify (n r : ℕ)\n      (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n      (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) :\n      Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ :=\n    Matrix.of fun a b =>\n      Phi (Matrix.of fun i j => P (i, a.2) (j, b.2)) a.1 b.1\n  let choi (n : ℕ)\n      (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ) :\n      Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n    Matrix.of fun a b => Phi (Matrix.single a.1 b.1 (1 : ℂ)) a.2 b.2\n  let separable (n r : ℕ) (Q : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) : Prop :=\n    ∃ (k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ)\n      (B : Fin k → Matrix (Fin r) (Fin r) ℂ),\n      (∀ t, (A t).PosSemidef ∧ (B t).PosSemidef) ∧\n      Q = Finset.univ.sum (fun t => Matrix.kroneckerMap (fun x y : ℂ => x * y) (A t) (B t))\n  ∀ (n : ℕ), 0 < n →\n    ∀ (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ),\n      (∀ (s : ℕ), 0 < s →\n        ∀ (P : Matrix (Fin n × Fin s) (Fin n × Fin s) ℂ),\n          P.PosSemidef → (amplify n s Phi P).PosSemidef) →\n      (∀ (a b : Fin n × Fin n), choi n Phi (b.1, a.2) (a.1, b.2) = choi n Phi a b) →\n      ∀ (r : ℕ), 0 < r →\n        ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ),\n          P.PosSemidef → separable n r (amplify n r (Phi.comp Phi) P)\n",
+    "state": "preparing",
+    "target_digest": "2a0a9c7784c6c20769ace597f9b69c9125ee7a6fd8137a4699c10d2a3ed56d69"
+  },
+  "target_id": "proposition"
+}

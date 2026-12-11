@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes order zero. Order one is included and the same matrix-endomorphism type remains meaningful there.",
+      "clause": "complex-matrix-endomorphism",
+      "conclusion": "At each positive order the target asserts the entanglement-breaking property for the square of every qualifying map.",
+      "definitions": "Square matrices with both index types Fin n model the full complex matrix algebra of order n. The arrow is a linear map over the complex scalars.",
+      "dependencies": "The target uses Mathlib finite matrices, complex scalars and complex-linear maps. No external theorem supplies this assertion.",
+      "hypotheses": "The map has identical domain and codomain, with complete positivity and Choi invariance expressed in the subsequent hypotheses.",
+      "nonvacuity": "Every positive order admits the completely positive map sending a matrix to its trace times the identity. Its input-first Choi matrix is the tensor product of two identities and is invariant under first-factor transpose.",
+      "quantifiers": "The outer binder ranges over each positive natural number and each complex-linear endomorphism at that order.",
+      "scope_and_credit": "Page twenty-four of the fixed preprint expressly formulates both field versions. Chiribella, Davidson, Paulsen and Rahaman are the original proposers of the selected complex version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With auxiliary order one the slice is the entire system matrix under the natural reindexing, and the construction recovers the original map.",
+      "clause": "tensor-amplification",
+      "conclusion": "The result keeps rows and columns indexed by the system factor followed by the auxiliary factor, with the auxiliary indices unchanged by the map.",
+      "definitions": "At fixed auxiliary row and column indices, take the system matrix slice of the input, apply the map, and select the system entry of the result. This is the entry rule for tensoring the map with the auxiliary identity.",
+      "dependencies": "This uses finite product indexing and the given complex-linear map. The same local amplification serves both tests with their separate auxiliary binders.",
+      "hypotheses": "The local operation accepts all matrices of the tensor-product size. The complete-positivity and entanglement-breaking tests apply it to positive semidefinite inputs.",
+      "nonvacuity": "For a tensor of two matrices each system slice is a scalar multiple of the first matrix. Linearity gives the first matrix image tensored with the unchanged second matrix.",
+      "quantifiers": "For each system order and each auxiliary order the formula defines an amplified matrix for any complex-linear map and input matrix of the specified type.",
+      "scope_and_credit": "Section Three on page six defines amplification by the identity. Section Eight on page eighteen uses the same operation to define entanglement breaking.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Auxiliary order one is included and tests positivity of the original map. No dimension-zero test is needed for the positive-order convention in the paper.",
+      "clause": "complete-positivity",
+      "conclusion": "Complete positivity is used as an antecedent of the conjecture. At system-sized amplification it also ensures positivity of the input-first Choi matrix, via amplification of the positive matrix of the vector summing matched basis pairs and permutation of the tensor factors.",
+      "definitions": "The conditions on the argument and result are positive semidefiniteness over the complex field, corresponding to the paper’s positive matrices of the form adjoint times itself.",
+      "dependencies": "This clause uses the target’s local amplification and Mathlib’s positive semidefinite predicate. Choi positivity follows from the premise and does not require another assumption.",
+      "hypotheses": "Positive semidefiniteness of the input implies positive semidefiniteness after amplification by the identity. The universally quantified implication is one hypothesis on the original map.",
+      "nonvacuity": "The zero map satisfies every positive semidefinite test. The map sending a matrix to its trace times the identity gives a nonzero example and remains completely positive in every amplification.",
+      "quantifiers": "The premise quantifies independently over every positive auxiliary order and every matrix in the corresponding amplified input algebra.",
+      "scope_and_credit": "The definition of complete positivity is in Section Three on page six. Section Two on page three supplies the convention for positive matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s indices from one through the order and Lean’s finite zero-based indices are related by reindexing. At order one the Choi matrix has one entry.",
+      "clause": "input-first-choi",
+      "conclusion": "The coordinate formula agrees with the sum of the matrix unit tensored with its map image, in the input-first order used by the paper.",
+      "definitions": "At row with components i and a and column with components j and b, the standard unit in the first factor picks the image of the unit with row i and column j, evaluated at output entry a and b.",
+      "dependencies": "The construction uses Mathlib’s single-entry matrix and ordinary function evaluation on the finite matrix indices.",
+      "hypotheses": "This defines the Choi matrix for any map of the given linear type; complete positivity is supplied by the preceding premise when testing IPT.",
+      "nonvacuity": "For the trace-times-identity map, the image of an off-diagonal unit is zero and every diagonal unit maps to the identity, yielding the tensor product of two identities.",
+      "quantifiers": "The two matrix-unit indices independently range through all system indices. The Choi matrix has two system-sized component indices at each row and column.",
+      "scope_and_credit": "Section Three on page six defines the input-first Choi matrix. The same matrix is used for IPT in Section Nine, subsection One, on page twenty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the transpose fixes the only input index. At every positive order the trace-times-identity map has a Choi matrix fixed by this operation.",
+      "clause": "first-factor-transpose-invariance",
+      "conclusion": "The displayed equality is exactly invariance under application of ordinary transpose on the input factor and identity on the output factor.",
+      "definitions": "The coordinate comparison exchanges only the first row and first column components. The output indices remain in place and there is no conjugation.",
+      "dependencies": "This comparison uses the previously defined input-first Choi matrix. Its positivity is supplied by complete positivity, while equality is the independent additional hypothesis.",
+      "hypotheses": "The paper’s IPT premise consists of complete positivity and the actual first-factor transpose equality. The two premises on the map express these conditions in succession.",
+      "nonvacuity": "A nonzero, positive invariant Choi matrix occurs for the trace-times-identity map since the identity in the first factor equals its transpose.",
+      "quantifiers": "The equality holds for every row and column pair of the input-first Choi matrix, giving equality of the full matrices.",
+      "scope_and_credit": "Section Nine, subsection One, states the definition on page twenty-one. Example Nine dot Six concerns a real PPT map whose Choi matrix fails the required equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family gives zero. If a nonempty finite sum convention is used, the zero matrix is represented by a singleton product with a zero first factor.",
+      "clause": "complex-separable-cone",
+      "conclusion": "The output matrix must equal the sum of the finitely many product matrices. The matrix equality and the factor signs express membership in the paper’s separable cone.",
+      "definitions": "The first factor is a complex system matrix and the second is a complex auxiliary matrix. Their Kronecker product is defined by multiplication of the corresponding scalar entries.",
+      "dependencies": "The target uses finite sums and Mathlib’s Kronecker product and positive semidefinite predicates. The choice of factor families may depend on the tested input.",
+      "hypotheses": "Each factor is positive semidefinite. The definition does not add density-matrix trace conditions, normalization, or separate positivity hypotheses on the candidate output.",
+      "nonvacuity": "Zero and the tensor product of the two identity matrices are separable witnesses at every positive system and auxiliary order.",
+      "quantifiers": "The predicate allows any finite number of summands. It existentially chooses two factor families and requires both factors to be positive semidefinite for each index.",
+      "scope_and_credit": "Section Six on page twelve defines the separable cone over the chosen field. The complex version uses complex factors throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion includes auxiliary order one and the zero input. The zero input gives zero output and admits the zero separable witness.",
+      "clause": "entanglement-breaking-square",
+      "conclusion": "The universal conclusion is that every such amplified output belongs to the complex separable cone. This is the definition of complex entanglement breaking for the square.",
+      "definitions": "Linear map self-composition is the square, and its amplification applies that square to the system factor and the identity to the auxiliary factor.",
+      "dependencies": "The conclusion uses the local amplification and separability predicates and Mathlib linear-map composition. It makes no appeal to a conjecture as a premise or to the equivalence theorem.",
+      "hypotheses": "The hypotheses are the positive system order, complete positivity and first-factor Choi invariance of the original map, and positive semidefiniteness of the tested input.",
+      "nonvacuity": "Both the antecedent and the family of test inputs are inhabited. For example, the trace-times-identity map is IPT and the tensor-product identity is a positive semidefinite test input.",
+      "quantifiers": "After fixing the map and its two premises, the conclusion ranges over every positive auxiliary order and every positive semidefinite input on the corresponding tensor product.",
+      "scope_and_credit": "Conjecture Nine dot Seven on page twenty-four is the original complex assertion. Section Eight on page eighteen defines its conclusion. Proposition Nine dot Nine gives implications and a dimension-three result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5cdc2ccb61ca8027a859c46c009b28333eb10c9f849e251bf61784e32b675989",
+  "repository": "lean4human/L4H-20261211-083944-CC46-ComplexPartialTransposeInvariantMapSquareConjecture",
+  "reviewer_operation": "site-review-i6pt0wU_upq-4EE8I7bHdptnSXjse7xyUp-Al_Nwy2M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complex version of Conjecture Nine dot Seven in the fixed preprint is completely represented. The seven anchored clauses cover the positive system order and full endomorphism type, the identity amplification, complete positivity, the input-first Choi matrix, its first-factor transpose equality, the complex separable cone and the universal entanglement-breaking property of the square. The positivity of the Choi matrix follows from complete positivity. All tests retain their independent positive auxiliary orders and every positive semidefinite input. The original source sets the field and carries no unitality, trace preservation or trace normalization premise.",
+  "source_digest": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6",
+  "target_id": "proposition"
+}
