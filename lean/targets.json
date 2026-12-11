@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083944-CC46-ComplexPartialTransposeInvariantMapSquareConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every complex-linear IPT map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$, prove that $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb{C}$. Explicitly, for every positive integer $r$ and every positive semidefinite matrix $P\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$, the matrix\n$$\n((\\Phi\\circ\\Phi)\\otimes \\operatorname{id}_r)(P)\n$$\nis separable over $\\mathbb{C}$.",
+          "title": "The complex IPT-squared conjecture",
+          "value": "The conjecture asks whether two applications of any completely positive complex matrix map whose Choi matrix is invariant under partial transpose always destroy entanglement with any finite auxiliary system. The assertion ranges over all matrix dimensions."
+        },
+        "zh": {
+          "statement": "证明：对每个正整数 $n$ 及每个复线性 IPT 映射 $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$，复合 $\\Phi\\circ\\Phi$ 在复数域上破坏纠缠。具体而言，对每个正整数 $r$ 和每个半正定矩阵 $P\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$，矩阵\n$$\n((\\Phi\\circ\\Phi)\\otimes\\operatorname{id}_r)(P)\n$$\n在复数域上可分。",
+          "title": "复数域 IPT 平方猜想",
+          "value": "本猜想问，任意 Choi 矩阵在部分转置下不变的完全正复矩阵映射，连续作用两次后是否总能消除与任意有限维辅助系统的纠缠。命题涵盖所有正整数阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Chiribella",
+          "Kenneth R. Davidson",
+          "Vern I. Paulsen",
+          "Mizanur Rahaman"
+        ],
+        "locator": "Positive Maps and Entanglement in Real Hilbert Spaces, Section Nine, subsection Two, page twenty-four, Conjecture Nine dot Seven, complex-field version. 《实希尔伯特空间中的正映射与纠缠》，第九节第二小节，第二十四页，猜想九点七的复数域版本。",
+        "path": "README.md",
+        "prior_credit": "Chiribella, Davidson, Paulsen and Rahaman formulated the complex and real versions of this conjecture. The paper traces the entanglement-breaking notion to Horodecki, Shor and Ruskai. Chiribella、Davidson、Paulsen 和 Rahaman 并列提出本猜想的复数域与实数域版本。原论文将破坏纠缠映射的概念归功于 Horodecki、Shor 和 Ruskai。",
+        "revision": "77bde289c73089c52cc36774f5370b8eeef76bf3",
+        "sha256": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6"
+      },
+      "state": "preparing",
+      "target_digest": "2a0a9c7784c6c20769ace597f9b69c9125ee7a6fd8137a4699c10d2a3ed56d69"
+    }
+  }
 }
