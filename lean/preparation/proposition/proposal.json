@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every complex-linear IPT map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$",
+      "id": "complex-matrix-endomorphism",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    ∀ (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_s(\\mathbb{C})$ for the algebra of complex $s$-by-$s$ matrices and $\\operatorname{id}_s$ for its identity map. A complex-linear map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$ is completely positive if $\\Phi\\otimes\\operatorname{id}_s$ sends every positive semidefinite matrix to a positive semidefinite matrix for every positive integer $s$.",
+      "id": "tensor-amplification",
+      "lean_fragment": "  let amplify (n r : ℕ)\n      (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n      (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) :\n      Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ :=\n    Matrix.of fun a b =>\n      Phi (Matrix.of fun i j => P (i, a.2) (j, b.2)) a.1 b.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_s(\\mathbb{C})$ for the algebra of complex $s$-by-$s$ matrices and $\\operatorname{id}_s$ for its identity map. A complex-linear map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$ is completely positive if $\\Phi\\otimes\\operatorname{id}_s$ sends every positive semidefinite matrix to a positive semidefinite matrix for every positive integer $s$.",
+      "id": "complete-positivity",
+      "lean_fragment": "      (∀ (s : ℕ), 0 < s →\n        ∀ (P : Matrix (Fin n × Fin s) (Fin n × Fin s) ℂ),\n          P.PosSemidef → (amplify n s Phi P).PosSemidef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E_{ij}$ denote the standard matrix units and let $\\tau_n$ denote ordinary matrix transpose on $M_n(\\mathbb{C})$. The Choi matrix of $\\Phi$ is\n$$\nC_\\Phi=\\sum_{i,j=1}^{n}E_{ij}\\otimes\\Phi(E_{ij}).\n$$",
+      "id": "input-first-choi",
+      "lean_fragment": "  let choi (n : ℕ)\n      (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ) :\n      Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n    Matrix.of fun a b => Phi (Matrix.single a.1 b.1 (1 : ℂ)) a.2 b.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\Phi$ is IPT if it is completely positive and invariant under partial transpose on the first factor of its Choi matrix, that is,\n$$\n(\\tau_n\\otimes\\operatorname{id}_n)(C_\\Phi)=C_\\Phi.\n$$",
+      "id": "first-factor-transpose-invariance",
+      "lean_fragment": "      (∀ (a b : Fin n × Fin n), choi n Phi (b.1, a.2) (a.1, b.2) = choi n Phi a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $Q\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$ is separable over $\\mathbb{C}$ if it is a finite sum $Q=\\sum_{j=1}^{k}A_j\\otimes B_j$ with positive semidefinite factors $A_j\\in M_n(\\mathbb{C})$ and $B_j\\in M_r(\\mathbb{C})$ for every $j$. The conjecture imposes no unitality, trace-preservation, or trace-normalization conditions.",
+      "id": "complex-separable-cone",
+      "lean_fragment": "  let separable (n r : ℕ) (Q : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) : Prop :=\n    ∃ (k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ)\n      (B : Fin k → Matrix (Fin r) (Fin r) ℂ),\n      (∀ t, (A t).PosSemidef ∧ (B t).PosSemidef) ∧\n      Q = Finset.univ.sum (fun t => Matrix.kroneckerMap (fun x y : ℂ => x * y) (A t) (B t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$ and every complex-linear IPT map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$, prove that $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb{C}$. Explicitly, for every positive integer $r$ and every positive semidefinite matrix $P\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$, the matrix\n$$\n((\\Phi\\circ\\Phi)\\otimes \\operatorname{id}_r)(P)\n$$\nis separable over $\\mathbb{C}$.",
+      "id": "entanglement-breaking-square",
+      "lean_fragment": "      ∀ (r : ℕ), 0 < r →\n        ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ),\n          P.PosSemidef → separable n r (amplify n r (Phi.comp Phi) P)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0d2d7fc28da9a8a84f95f580fe6c305e05001bba",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement covers every positive system order. It expresses complete positivity by testing tensor amplifications and expresses the separable cone by finite sums of Kronecker products with positive semidefinite factors.",
+      "credit": "Giulio Chiribella, Kenneth R. Davidson, Vern I. Paulsen and Mizanur Rahaman explicitly formulated the complex and real versions in Conjecture Nine dot Seven. Their paper credits Horodecki, Shor and Ruskai with the notion of entanglement-breaking maps.",
+      "motivation": "The conjecture asks whether applying the same completely positive complex matrix map twice always destroys entanglement with every finite auxiliary system when its Choi matrix is unchanged by ordinary transpose on the first tensor factor.",
+      "statement": "For every positive integer $n$ and every complex-linear IPT map $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$, prove that $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb{C}$. Explicitly, for every positive integer $r$ and every positive semidefinite matrix $P\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$, the matrix\n$$\n((\\Phi\\circ\\Phi)\\otimes \\operatorname{id}_r)(P)\n$$\nis separable over $\\mathbb{C}$.",
+      "title": "The complex IPT-squared conjecture"
+    },
+    "zh": {
+      "contribution": "形式陈述覆盖所有正整数矩阵阶数，用任意阶数的张量扩张检验完全正性，并以半正定因子的 Kronecker 积的有限和表达可分锥。",
+      "credit": "Giulio Chiribella、Kenneth R. Davidson、Vern I. Paulsen 和 Mizanur Rahaman 在猜想九点七中明确提出复数域与实数域两个版本。原论文将破坏纠缠映射的概念归功于 Horodecki、Shor 和 Ruskai。",
+      "motivation": "本猜想研究 Choi 矩阵在第一张量因子的普通转置下不变时，同一个完全正复矩阵映射连续作用两次，是否总能消除系统与任意有限维辅助系统的纠缠。",
+      "statement": "证明：对每个正整数 $n$ 及每个复线性 IPT 映射 $\\Phi\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$，复合 $\\Phi\\circ\\Phi$ 在复数域上破坏纠缠。具体而言，对每个正整数 $r$ 和每个半正定矩阵 $P\\in M_n(\\mathbb{C})\\otimes M_r(\\mathbb{C})$，矩阵\n$$\n((\\Phi\\circ\\Phi)\\otimes\\operatorname{id}_r)(P)\n$$\n在复数域上可分。",
+      "title": "复数域 IPT 平方猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083944-CC46-ComplexPartialTransposeInvariantMapSquareConjecture",
+  "review_scope": {
+    "boundary_cases": "System order one and both auxiliary orders one are included. Zero is a positive semidefinite input and belongs to the separable cone by the empty sum or a product with a zero factor.",
+    "correspondence": {
+      "conclusion": "At every positive auxiliary order, amplifying the self-composition by the ancillary identity sends each positive semidefinite matrix into the complex separable cone.",
+      "correspondence": "At fixed ancillary row and column, the local amplification applies the map to the system matrix slice. The Choi formula evaluates the image of the corresponding system matrix unit. The entrywise equality transposes its first factor. The final implication uses these conditions and the finite Kronecker sum definition.",
+      "definitions": "Sections Two and Three supply the positive semidefinite cone, complete positivity and input-first Choi matrices. Sections Six and Eight supply separability and the entanglement-breaking property. The first subsection of Section Nine defines IPT.",
+      "hypotheses": "The input is any complex-linear endomorphism of a full square complex matrix algebra of arbitrary positive order. The map is completely positive and its Choi matrix is invariant under ordinary transpose on the first tensor factor.",
+      "reviewer": "site-review-MzVXUUVvn57NSsCniqXvkvSV9FTo7E42ZRQfNjcDRhc",
+      "scope": "The proposition states the complex instance of Conjecture Nine dot Seven with no trace or unit condition. The same conjecture number identifies a separate real instance. Page twenty-five separately asks whether the two IPT conjectures and the complex PPT conjecture are equivalent.",
+      "source_statement": "On page twenty-four of the May 2023 preprint, the four authors explicitly formulate the IPT-squared conjecture for both the complex and real fields. This target states the complex-field conjecture for every positive matrix order."
+    },
+    "dependencies": "The target imports Mathlib and activates its scoped complex order. It defines amplification, Choi matrices and separability locally, using positive semidefinite matrices, Kronecker products and finite sums.",
+    "domains": "System and ancillary algebras consist of all complex square matrices of their respective positive orders. Products of finite index sets identify the row and column types of the tensor product.",
+    "nonvacuity": "For every positive system order, sending a matrix to its trace times the identity gives a nonzero completely positive example. Its amplification takes a partial trace and tensors with the system identity, and its Choi matrix is a product of identities.",
+    "preparer": "site-publication-0d2d7fc28da9a8a84f95f580fe6c305e05001bba",
+    "reviewer": "site-review-MzVXUUVvn57NSsCniqXvkvSV9FTo7E42ZRQfNjcDRhc",
+    "source_sha256": "530f347d1bce81bead1892d8b6dbdc032e0cc7d87329e24607c5c407f0d69dca",
+    "target_digest": "3a96e6048343894a07b4de583cb3293859d34b6a4112a4dcf1917d725d839d21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Chiribella",
+      "Kenneth R. Davidson",
+      "Vern I. Paulsen",
+      "Mizanur Rahaman"
+    ],
+    "locator": "Positive Maps and Entanglement in Real Hilbert Spaces, Section Nine, subsection Two, page twenty-four, Conjecture Nine dot Seven, complex-field version. 《实希尔伯特空间中的正映射与纠缠》，第九节第二小节，第二十四页，猜想九点七的复数域版本。",
+    "path": "README.md",
+    "prior_credit": "Chiribella, Davidson, Paulsen and Rahaman formulated the complex and real versions of this conjecture. The paper traces the entanglement-breaking notion to Horodecki, Shor and Ruskai. Chiribella、Davidson、Paulsen 和 Rahaman 并列提出本猜想的复数域与实数域版本。原论文将破坏纠缠映射的概念归功于 Horodecki、Shor 和 Ruskai。",
+    "revision": "0d2d7fc28da9a8a84f95f580fe6c305e05001bba",
+    "sha256": "530f347d1bce81bead1892d8b6dbdc032e0cc7d87329e24607c5c407f0d69dca"
+  },
+  "source_digest": "530f347d1bce81bead1892d8b6dbdc032e0cc7d87329e24607c5c407f0d69dca",
+  "sources": {
+    "README.md": {
+      "sha256": "530f347d1bce81bead1892d8b6dbdc032e0cc7d87329e24607c5c407f0d69dca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let amplify (n r : ℕ)\n      (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n      (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) :\n      Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ :=\n    Matrix.of fun a b =>\n      Phi (Matrix.of fun i j => P (i, a.2) (j, b.2)) a.1 b.1\n  let choi (n : ℕ)\n      (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ) :\n      Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n    Matrix.of fun a b => Phi (Matrix.single a.1 b.1 (1 : ℂ)) a.2 b.2\n  let separable (n r : ℕ) (Q : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) : Prop :=\n    ∃ (k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ)\n      (B : Fin k → Matrix (Fin r) (Fin r) ℂ),\n      (∀ t, (A t).PosSemidef ∧ (B t).PosSemidef) ∧\n      Q = Finset.univ.sum (fun t => Matrix.kroneckerMap (fun x y : ℂ => x * y) (A t) (B t))\n  ∀ (n : ℕ), 0 < n →\n    ∀ (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ),\n      (∀ (s : ℕ), 0 < s →\n        ∀ (P : Matrix (Fin n × Fin s) (Fin n × Fin s) ℂ),\n          P.PosSemidef → (amplify n s Phi P).PosSemidef) →\n      (∀ (a b : Fin n × Fin n), choi n Phi (b.1, a.2) (a.1, b.2) = choi n Phi a b) →\n      ∀ (r : ℕ), 0 < r →\n        ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ),\n          P.PosSemidef → separable n r (amplify n r (Phi.comp Phi) P)\n",
+    "state": "preparing",
+    "target_digest": "3a96e6048343894a07b4de583cb3293859d34b6a4112a4dcf1917d725d839d21"
+  },
+  "target_id": "proposition"
+}
