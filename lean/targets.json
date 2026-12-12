@@ -34,11 +34,11 @@
         "locator": "Positive Maps and Entanglement in Real Hilbert Spaces, Section Nine, subsection Two, page twenty-four, Conjecture Nine dot Seven, complex-field version. 《实希尔伯特空间中的正映射与纠缠》，第九节第二小节，第二十四页，猜想九点七的复数域版本。",
         "path": "README.md",
         "prior_credit": "Chiribella, Davidson, Paulsen and Rahaman formulated the complex and real versions of this conjecture. The paper traces the entanglement-breaking notion to Horodecki, Shor and Ruskai. Chiribella、Davidson、Paulsen 和 Rahaman 并列提出本猜想的复数域与实数域版本。原论文将破坏纠缠映射的概念归功于 Horodecki、Shor 和 Ruskai。",
-        "revision": "77bde289c73089c52cc36774f5370b8eeef76bf3",
-        "sha256": "2763b6ffac28bb27ecd2aed386767a607299e16766755cc6dd40a8431bf381a6"
+        "revision": "0d2d7fc28da9a8a84f95f580fe6c305e05001bba",
+        "sha256": "530f347d1bce81bead1892d8b6dbdc032e0cc7d87329e24607c5c407f0d69dca"
       },
       "state": "preparing",
-      "target_digest": "2a0a9c7784c6c20769ace597f9b69c9125ee7a6fd8137a4699c10d2a3ed56d69"
+      "target_digest": "3a96e6048343894a07b4de583cb3293859d34b6a4112a4dcf1917d725d839d21"
     }
   }
 }
