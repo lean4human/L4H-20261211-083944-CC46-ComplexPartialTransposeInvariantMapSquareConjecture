@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped ComplexOrder
+
 def wishpool_target_prop : Prop :=
   let amplify (n r : ℕ)
       (Phi : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)
