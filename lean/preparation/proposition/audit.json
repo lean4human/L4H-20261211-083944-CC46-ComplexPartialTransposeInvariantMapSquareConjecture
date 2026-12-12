@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order one case and all higher orders occur. Zero order lies outside the positive matrix orders of the question.",
+      "clause": "complex-matrix-endomorphism",
+      "conclusion": "The target specializes the authors’ field parameter to the complex field and makes the inferred system order universal.",
+      "definitions": "The full complex matrix algebra is represented by matrices on two copies of the same finite index type.",
+      "dependencies": "The domain uses Mathlib matrices, finite index types, complex scalars and the complex linear map type.",
+      "hypotheses": "The complex scalar field and map linearity are built into the type. Complete positivity and IPT follow as separate hypotheses.",
+      "nonvacuity": "Matrix algebras exist at every allowed order. The trace-to-identity map is a nonzero completely positive IPT endomorphism at each one.",
+      "quantifiers": "The outer binders run over every strictly positive natural order and every map of the displayed complex-linear type.",
+      "scope_and_credit": "The premise and square are for endomorphisms of the same algebra, as in the complex version on page twenty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At auxiliary order one the construction reduces to the original map under the usual identification of index types.",
+      "clause": "tensor-amplification",
+      "conclusion": "On a simple tensor each slice is the system factor scaled by the corresponding ancillary entry, so linearity gives the tensor of the mapped factor with that ancillary matrix.",
+      "definitions": "At fixed second indices the inner matrix slice has system rows and columns. Applying the map to that slice and reading the first coordinates gives tensor amplification with the ancillary identity.",
+      "dependencies": "Product indices, matrix construction and the given complex-linear map implement the operation locally.",
+      "hypotheses": "Amplification takes any complex-linear system map and any matrix of matching tensor dimensions. Positivity is imposed in the clauses that use the operation.",
+      "nonvacuity": "Amplifying the identity map returns every input unchanged by the entry formula, including positive nonzero matrices.",
+      "quantifiers": "The entry formula is defined for every pair of row and column indices in the product type and for any auxiliary order.",
+      "scope_and_credit": "The convention is the system-first amplification used in Section Three and reused for the entanglement-breaking test in Section Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one tests ordinary positivity. The zero input is allowed at every order, and every linear amplification sends it to zero.",
+      "clause": "complete-positivity",
+      "conclusion": "The amplified matrix must be positive semidefinite at every tested order, which is exactly the positive-map condition of Section Three.",
+      "definitions": "Complete positivity is positivity of each amplification, with positivity of a matrix interpreted as the Hermitian nonnegative quadratic-form condition.",
+      "dependencies": "The local amplification uses the Mathlib positive semidefinite predicate with the complex order enabled at the target header. Nonnegative complex quadratic values are real and nonnegative.",
+      "hypotheses": "For each auxiliary order the test requires the input matrix to be positive semidefinite, with no trace or normalization condition.",
+      "nonvacuity": "For each positive order the input identity provides a nonzero test. The trace-to-identity system map satisfies all the amplification tests.",
+      "quantifiers": "The separate natural binder ranges over every positive ancillary order and over every matrix on the corresponding product space.",
+      "scope_and_credit": "This is complete positivity for all positive ancillary orders as in Section Three. No dimensional cutoff or Choi-only hypothesis is substituted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For system order one the unique block is the image of the sole matrix unit.",
+      "clause": "input-first-choi",
+      "conclusion": "Selecting an entry of the matrix-unit sum picks the unit determined by the first coordinates and the image entry on the second coordinates.",
+      "definitions": "A matrix unit has value one at its selected first-factor row and column and value zero elsewhere. Its image provides the corresponding block.",
+      "dependencies": "The construction uses finite product indices, matrix entries, the single-entry matrix and evaluation of the given linear map.",
+      "hypotheses": "The Choi construction accepts the same complex-linear endomorphism as the conjecture, with the original input factor appearing first.",
+      "nonvacuity": "For the trace-to-identity map, diagonal matrix units go to the identity and off-diagonal matrix units go to zero, giving a nonzero Choi matrix at each allowed order.",
+      "quantifiers": "The construction gives an entry for each product row and column, with both system indices ranging over the given matrix order.",
+      "scope_and_credit": "The block order agrees with the Choi convention in Section Three, including the placement of the matrix unit before its image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exchange is the identity on the first coordinates at order one. For higher orders it interchanges pairs with unequal first coordinates.",
+      "clause": "first-factor-transpose-invariance",
+      "conclusion": "The resulting equality asserts first-factor partial transpose invariance, the fixed-point condition defining an IPT map in Section Nine.",
+      "definitions": "The transpose exchanges only the first coordinate of the row and column indices and leaves the second coordinates in their original places.",
+      "dependencies": "The hypothesis uses the local input-first Choi construction, product coordinate selection and equality in the complex field.",
+      "hypotheses": "The target also assumes complete positivity. The Choi matrix of a completely positive map is positive semidefinite, as used in the paper’s IPT definition.",
+      "nonvacuity": "The trace-to-identity map has identity Choi matrix in product coordinates, so it gives a nonzero witness of invariance at every allowed order.",
+      "quantifiers": "The equality holds for every product row and column, which is the entrywise statement of equality of the entire Choi matrices.",
+      "scope_and_credit": "The frozen map condition agrees with the first subsection of Section Nine. A positive partial transpose alone would express the distinct PPT hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum represents zero, which also has a one-term decomposition with a zero factor. A one-dimensional factor is permitted.",
+      "clause": "complex-separable-cone",
+      "conclusion": "The represented set is the complex separable cone in Section Six. Each product places its system factor first and its ancillary factor second.",
+      "definitions": "Separability is equality to a finite sum of Kronecker products of positive semidefinite factors of the system and ancillary orders.",
+      "dependencies": "The definition uses finite indexing and summation, the complex-order positive semidefinite predicate and Kronecker multiplication from Mathlib.",
+      "hypotheses": "Each system factor and each ancillary factor is positive semidefinite. Their traces and the trace of the output are unrestricted.",
+      "nonvacuity": "The product of the two identity matrices is a nonzero separable example with one summand at every pair of positive orders.",
+      "quantifiers": "The output admits some finite number of summands, with both factor families indexed by that same finite type and each index subject to positivity.",
+      "scope_and_credit": "The cone definition is the unnormalized version in Section Six, with complex factors as required for the selected version of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is included among the ancillary tests, and zero output on zero input admits the empty-sum decomposition.",
+      "clause": "entanglement-breaking-square",
+      "conclusion": "Requiring the amplified square to send all these inputs into the separable cone is the paper’s definition of complex entanglement breaking for that square.",
+      "definitions": "The map argument of amplification is the same linear map composed with itself. Its output is tested against the locally defined complex separable cone.",
+      "dependencies": "The final clause depends on local amplification, the finite-sum separable cone and composition of complex-linear maps.",
+      "hypotheses": "The only extra premise inside the final implication is positive semidefiniteness of the joint input matrix.",
+      "nonvacuity": "Every positive ancillary order includes the identity as a nonzero positive semidefinite test input.",
+      "quantifiers": "After the system order, map and IPT premises are fixed, the conclusion ranges over every positive ancillary order and every positive semidefinite input.",
+      "scope_and_credit": "The positive direction asserts precisely the complex version of Conjecture Nine dot Seven. The later equivalence problem is separately posed on page twenty-five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f30b5341c7522f520d06231637f580f2b7e4012f3f4b83e61334102d842b5e6",
+  "repository": "lean4human/L4H-20261211-083944-CC46-ComplexPartialTransposeInvariantMapSquareConjecture",
+  "reviewer_operation": "site-review-MzVXUUVvn57NSsCniqXvkvSV9FTo7E42ZRQfNjcDRhc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four authors explicitly pose the complex-field version of Conjecture Nine dot Seven. The seven anchored clauses cover all positive system orders, the full complex-linear endomorphism type, tensor amplification, complete positivity, the input-first Choi matrix, equality under first-factor transpose, the complex separable cone and universal entanglement breaking of the square. Complete positivity supplies Choi positivity. The two ancillary tests independently range over every positive order, with every positive semidefinite input allowed. The source imposes no trace preservation, unitality or normalization.",
+  "source_digest": "530f347d1bce81bead1892d8b6dbdc032e0cc7d87329e24607c5c407f0d69dca",
+  "target_id": "proposition"
+}
