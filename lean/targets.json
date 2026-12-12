@@ -24,6 +24,30 @@
           "value": "本猜想问，任意 Choi 矩阵在部分转置下不变的完全正复矩阵映射，连续作用两次后是否总能消除与任意有限维辅助系统的纠缠。命题涵盖所有正整数阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "System order one and both auxiliary orders one are included. Zero is a positive semidefinite input and belongs to the separable cone by the empty sum or a product with a zero factor.",
+        "correspondence": {
+          "conclusion": "At every positive auxiliary order, amplifying the self-composition by the ancillary identity sends each positive semidefinite matrix into the complex separable cone.",
+          "correspondence": "At fixed ancillary row and column, the local amplification applies the map to the system matrix slice. The Choi formula evaluates the image of the corresponding system matrix unit. The entrywise equality transposes its first factor. The final implication uses these conditions and the finite Kronecker sum definition.",
+          "definitions": "Sections Two and Three supply the positive semidefinite cone, complete positivity and input-first Choi matrices. Sections Six and Eight supply separability and the entanglement-breaking property. The first subsection of Section Nine defines IPT.",
+          "hypotheses": "The input is any complex-linear endomorphism of a full square complex matrix algebra of arbitrary positive order. The map is completely positive and its Choi matrix is invariant under ordinary transpose on the first tensor factor.",
+          "reviewer": "site-review-MzVXUUVvn57NSsCniqXvkvSV9FTo7E42ZRQfNjcDRhc",
+          "scope": "The proposition states the complex instance of Conjecture Nine dot Seven with no trace or unit condition. The same conjecture number identifies a separate real instance. Page twenty-five separately asks whether the two IPT conjectures and the complex PPT conjecture are equivalent.",
+          "source_statement": "On page twenty-four of the May 2023 preprint, the four authors explicitly formulate the IPT-squared conjecture for both the complex and real fields. This target states the complex-field conjecture for every positive matrix order."
+        },
+        "dependencies": "The target imports Mathlib and activates its scoped complex order. It defines amplification, Choi matrices and separability locally, using positive semidefinite matrices, Kronecker products and finite sums.",
+        "domains": "System and ancillary algebras consist of all complex square matrices of their respective positive orders. Products of finite index sets identify the row and column types of the tensor product.",
+        "evidence": {
+          "audit_sha256": "59c49de30ac78b643f448f8b98488d37201c9657e97a50ba29a35f664fd487db",
+          "owner_pull_request": 2,
+          "proposal_sha256": "7f30b5341c7522f520d06231637f580f2b7e4012f3f4b83e61334102d842b5e6"
+        },
+        "nonvacuity": "For every positive system order, sending a matrix to its trace times the identity gives a nonzero completely positive example. Its amplification takes a partial trace and tensors with the system identity, and its Choi matrix is a product of identities.",
+        "preparer": "site-publication-0d2d7fc28da9a8a84f95f580fe6c305e05001bba",
+        "reviewer": "site-review-MzVXUUVvn57NSsCniqXvkvSV9FTo7E42ZRQfNjcDRhc",
+        "source_sha256": "530f347d1bce81bead1892d8b6dbdc032e0cc7d87329e24607c5c407f0d69dca",
+        "target_digest": "3a96e6048343894a07b4de583cb3293859d34b6a4112a4dcf1917d725d839d21"
+      },
       "source": {
         "authors": [
           "Giulio Chiribella",
@@ -37,7 +61,7 @@
         "revision": "0d2d7fc28da9a8a84f95f580fe6c305e05001bba",
         "sha256": "530f347d1bce81bead1892d8b6dbdc032e0cc7d87329e24607c5c407f0d69dca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a96e6048343894a07b4de583cb3293859d34b6a4112a4dcf1917d725d839d21"
     }
   }
